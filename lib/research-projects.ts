@@ -68,7 +68,7 @@ export const researchProjects: ResearchProject[] = [
         url: "https://scholar.google.com/citations?hl=en&user=DYqUKZMAAAAJ&view_op=list_works&sortby=pubdate",
       },
     ],
-    outputRefs: ["J2", "W1"],
+    outputRefs: ["W1"],
     bullets: [
       "Proved an information-theoretic learnability law: a symbolic rule is worth exactly the label information I(Y; S | T) the trained GNN fails to learn, with computable bounds and a Fano certificate.",
       "Designed out-of-fold rule discovery with 1,000-permutation nulls and Westfall–Young FWER control; it rediscovered ZINC's hidden ring term in 3 independent runs (p_adj = 0.001) and beat expert cycle counts (MAE 0.120 vs 0.131).",
@@ -78,10 +78,10 @@ export const researchProjects: ResearchProject[] = [
   {
     id: "authentication",
     topic: "Authenticating AI-generated images",
-    title: "Certified Three-Way Authentication of AI-Generated Images",
+    title: "AI Image Authentication",
     period: "Oct 2026 – Nov 2026",
     role: "Lead Researcher",
-    outputRefs: ["J4"],
+    outputRefs: [],
     bullets: [
       "Built an accept / defer / flag detector for images from unseen generators, combining randomized smoothing (Clopper–Pearson bounds), rough-set three-way decisions and conformal risk control over generators.",
       "Certified 92.2% of real images at a 2.3% generator-averaged accept error; 0 certificate violations in 10,400 attacked checks; at α = 2% still accepts 80–92% of reals across 3 backbones where Cohen-style smoothing accepts 0%.",
@@ -93,7 +93,7 @@ export const researchProjects: ResearchProject[] = [
     title: "Program Symmetry and Optimisation Traps in Neuro-Symbolic Learning",
     period: "Oct 2026 – Nov 2026",
     role: "Lead Researcher",
-    outputRefs: ["J5", "W4"],
+    outputRefs: ["W4"],
     bullets: [
       "Developed a symmetry theory of concept grounding: program automorphisms predict stuck states with closed-form losses (146 traps within 3% of prediction) and the order of symmetry breaking (554/557 visual-Sudoku networks).",
       "Ran 9 preregistered studies (5,800+ networks; MNIST, Fashion, KMNIST, SVHN, CIFAR-10, visual Sudoku); a closed-form annealing schedule raised correct grounding from 0.23 to 0.68, and the method beat NeuPSL and A-NeSI on ViSudo-PC (AuROC 0.995 vs 0.88).",

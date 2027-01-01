@@ -16,7 +16,7 @@ export const coAuthors: CoAuthorProfile[] = [
     scholarUrl:
       "https://scholar.google.com/citations?hl=en&user=DYqUKZMAAAAJ&view_op=list_works&sortby=pubdate",
     scholarId: "DYqUKZMAAAAJ",
-    papers: ["W1", "J2", "J3", "J5", "W2"],
+    papers: ["W1", "J3", "W2"],
   },
   {
     name: "Dr. D. Sobya",
@@ -196,17 +196,6 @@ export const publications: Publication[] = [
 
 export const underReviewManuscripts: Publication[] = [
   {
-    id: "j2-rules-gnns",
-    code: "J2",
-    type: "Journal Article",
-    title: "Rules Are Worth What GNNs Fail to Learn",
-    authors: ["Satabarto Sarkar", "Prithwineel Paul"],
-    venue: "Neurocomputing (Elsevier)",
-    venueShort: "Neurocomputing",
-    year: 2026,
-    status: "Under Review",
-  },
-  {
     id: "j3-fuzzy-lstm-snp",
     code: "J3",
     type: "Journal Article",
@@ -223,29 +212,6 @@ export const underReviewManuscripts: Publication[] = [
     ],
     venue: "Expert Systems with Applications (Elsevier)",
     venueShort: "Expert Systems with Applications",
-    year: 2026,
-    status: "Under Review",
-  },
-  {
-    id: "j4-certified-auth",
-    code: "J4",
-    type: "Journal Article",
-    title: "Certified Three-Way Authentication of AI-Generated Images",
-    authors: ["Satabarto Sarkar"],
-    venue: "Journal Manuscript",
-    venueShort: "Journal",
-    year: 2026,
-    status: "Under Review",
-  },
-  {
-    id: "j5-program-symmetry",
-    code: "J5",
-    type: "Journal Article",
-    title:
-      "Where Neuro-Symbolic Learners Get Stuck: Program Symmetry, Saddle Selection and Fold Minima in Concept Grounding",
-    authors: ["Satabarto Sarkar", "Prithwineel Paul"],
-    venue: "Neurocomputing (Elsevier)",
-    venueShort: "Neurocomputing",
     year: 2026,
     status: "Under Review",
   },

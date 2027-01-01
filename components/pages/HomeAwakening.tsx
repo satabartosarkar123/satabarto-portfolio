@@ -256,9 +256,7 @@ export function HomeAwakening() {
                 <div className="flex flex-wrap items-center gap-1.5 text-xs font-sans">
                   {[
                     { code: "W1", id: "sarkar2026pricing" },
-                    { code: "J2", id: "j2-rules-gnns" },
                     { code: "J3", id: "j3-fuzzy-lstm-snp" },
-                    { code: "J5", id: "j5-program-symmetry" },
                     { code: "W2", id: "w2-sparsity-free" },
                   ].map((ref) => (
                     <Link

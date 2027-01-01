@@ -79,19 +79,23 @@ export function ProjectsConstructs() {
                         </span>
                       </>
                     )}
-                    <span>·</span>
-                    <div className="inline-flex items-center gap-1.5">
-                      {project.outputRefs.map((refCode) => (
-                        <Link
-                          key={refCode}
-                          href={"/publications#" + papers.get(refCode)?.id}
-                          title={papers.get(refCode)?.title}
-                          className="text-xs font-sans px-2 py-0.5 rounded bg-rubric/15 text-rubric border border-rubric/25 hover:bg-rubric/25 transition-colors"
-                        >
-                          Paper {refCode}
-                        </Link>
-                      ))}
-                    </div>
+                    {project.outputRefs.length > 0 && (
+                      <>
+                        <span>·</span>
+                        <div className="inline-flex items-center gap-1.5">
+                          {project.outputRefs.map((refCode) => (
+                            <Link
+                              key={refCode}
+                              href={"/publications#" + papers.get(refCode)?.id}
+                              title={papers.get(refCode)?.title}
+                              className="text-xs font-sans px-2 py-0.5 rounded bg-rubric/15 text-rubric border border-rubric/25 hover:bg-rubric/25 transition-colors"
+                            >
+                              Paper {refCode}
+                            </Link>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
 
                   {project.collaborators && (
