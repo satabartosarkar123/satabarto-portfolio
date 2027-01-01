@@ -113,7 +113,6 @@ body {
 .skip:focus {
   top: 1rem;
 }
-.mast,
 .cover {
   background: var(--paper);
   color: var(--ink);
@@ -121,8 +120,9 @@ body {
 .cover {
   border-bottom: 1px solid var(--rule);
 }
+.mast,
 .colophon {
-  background: var(--ink);
+  background: #252222;
   color: var(--paper);
 }
 .mast,
@@ -160,10 +160,14 @@ body {
 .tools button {
   min-height: 44px;
 }
+.mast {
+  --rule: #514949;
+}
 .tools button:hover,
+.tools a:hover,
 .mast > nav a:hover,
-.mast [aria-current] {
-  color: var(--color-rubric);
+.mast > nav [aria-current] {
+  color: #eac2ae;
 }
 .signature {
   font: 400 36px/0.94 var(--display);
@@ -189,6 +193,9 @@ body {
 .mast [aria-current] {
   text-decoration: underline;
   text-underline-offset: 5px;
+}
+.mast dialog [aria-current] {
+  color: var(--color-rubric);
 }
 .mast dialog {
   margin: auto;
