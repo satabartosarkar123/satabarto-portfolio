@@ -106,7 +106,7 @@ export const publications: Publication[] = [
     venue: "IEEE Geoscience and Remote Sensing Letters",
     venueShort: "IEEE GRSL",
     year: 2026,
-    status: "Accepted (in press)",
+    status: "Accepted and Published",
     doi: "10.1109/LGRS.2026.3753492",
     url: "https://doi.org/10.1109/LGRS.2026.3753492",
     urlLabel: "DOI: 10.1109/LGRS.2026.3753492",
@@ -116,7 +116,7 @@ export const publications: Publication[] = [
   journal = {IEEE Geoscience and Remote Sensing Letters},
   year    = {2026},
   doi     = {10.1109/LGRS.2026.3753492},
-  note    = {Accepted, in press}
+  note    = {Accepted and Published}
 }`,
   },
   {

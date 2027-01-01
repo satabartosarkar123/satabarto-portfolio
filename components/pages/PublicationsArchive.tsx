@@ -204,7 +204,7 @@ export function PublicationsArchive() {
           {filter !== "review" && (
             <div className="mb-12">
               <h2 className="text-xs font-sans text-rubric uppercase tracking-widest mb-5">
-                Accepted &amp; In Press
+                Accepted and Published
               </h2>
               <div className="space-y-6">
                 {publications.map((pub, idx) => renderCard(pub, idx))}

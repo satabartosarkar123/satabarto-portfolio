@@ -315,7 +315,7 @@ export function HomeAwakening() {
                 <p className="text-xs text-[#282828] leading-relaxed mb-3">
                   Supervised SAR-TopoGuard: training-free, speckle-aware
                   topological verification for structure-preserving
-                  SAR-to-optical translation (IEEE GRSL, Accepted in press).
+                  SAR-to-optical translation (IEEE GRSL, Accepted and Published).
                 </p>
                 <div className="flex flex-wrap items-center gap-1.5 text-xs font-sans">
                   <Link
