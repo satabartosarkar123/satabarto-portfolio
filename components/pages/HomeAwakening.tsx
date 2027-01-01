@@ -101,7 +101,7 @@ export function HomeAwakening() {
         <section>
           <h2>Selected Publications</h2>
           <div className="columns">
-            {publications.map((p) => (
+            {publications.slice(0, 2).map((p) => (
               <article key={p.id}>
                 <span className="rubric">
                   {p.venueShort} · {p.status}

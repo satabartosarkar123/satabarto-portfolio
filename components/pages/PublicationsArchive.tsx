@@ -99,7 +99,7 @@ export function PublicationsArchive() {
           {pub.primaryClass ? ` · ${pub.primaryClass}` : ""}
         </p>
 
-        {(pub.url || pub.bibtex) && (
+        {(pub.url || pub.pdfUrl || pub.bibtex) && (
           <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-neutral-300">
             {pub.url && (
               <a
@@ -113,6 +113,17 @@ export function PublicationsArchive() {
               </a>
             )}
 
+            {pub.pdfUrl && (
+              <a
+                href={pub.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3.5 py-2 border border-rubric/30 text-rubric text-xs font-sans hover:border-rubric/70 hover:bg-rubric/10 transition-all duration-200"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                PDF
+              </a>
+            )}
             {pub.bibtex && (
               <button
                 type="button"

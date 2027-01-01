@@ -1,3 +1,6 @@
+export const scholarProfile =
+  "https://scholar.google.com/citations?user=8Zb7tHgAAAAJ&hl=en";
+
 export interface CoAuthorProfile {
   name: string;
   aliases: string[];
@@ -81,6 +84,7 @@ export interface Publication {
   arxiv?: string;
   primaryClass?: string;
   url?: string;
+  pdfUrl?: string;
   urlLabel?: string;
   bibtex?: string;
 }
@@ -141,6 +145,53 @@ export const publications: Publication[] = [
   primaryClass  = {cs.NE}
 }`,
   },
+  {
+    id: "w2-sparsity-free",
+    code: "W2",
+    type: "Workshop Paper",
+    title:
+      "When Is Sparsity Free? Adaptive Firing Conditions for Closed-Form, Seed-Free Time-Series Forecasting",
+    authors: ["Satabarto Sarkar", "Prithwineel Paul"],
+    venue: "4th Workshop on AI for Time Series Analysis (AI4TS) at AAAI-27",
+    venueShort: "AI4TS @ AAAI-27",
+    year: 2027,
+    location: "Montréal, Canada",
+    status: "Accepted",
+  },
+  {
+    id: "w4-nesy-symmetry",
+    code: "W4",
+    type: "Workshop Paper",
+    title:
+      "Where Neuro-Symbolic Learners Get Stuck: Program Symmetry, Saddle Selection, and Fold Minima in Concept Grounding",
+    authors: ["Satabarto Sarkar"],
+    venue:
+      "Workshop on Neuro-Symbolic AI and Foundation Models (NeSy-FM) at AAAI-27",
+    venueShort: "NeSy-FM @ AAAI-27",
+    year: 2027,
+    location: "Montréal, Canada",
+    status: "Accepted",
+    url: "https://openreview.net/forum?id=SovnXv3JU2",
+    urlLabel: "OpenReview",
+    pdfUrl: "https://openreview.net/pdf?id=SovnXv3JU2",
+  },
+  {
+    id: "w5-rules-instruments",
+    code: "W5",
+    type: "Workshop Paper",
+    title:
+      "Rules as Measuring Instruments: Certified, Label-Free Auditing of Foundation-Model Perception in Neuro-Symbolic Systems",
+    authors: ["Satabarto Sarkar"],
+    venue:
+      "Workshop on Neuro-Symbolic AI and Foundation Models (NeSy-FM) at AAAI-27",
+    venueShort: "NeSy-FM @ AAAI-27",
+    year: 2027,
+    location: "Montréal, Canada",
+    status: "Accepted",
+    url: "https://openreview.net/forum?id=O87vmFBe3G",
+    urlLabel: "OpenReview",
+    pdfUrl: "https://openreview.net/pdf?id=O87vmFBe3G",
+  },
 ];
 
 export const underReviewManuscripts: Publication[] = [
@@ -199,19 +250,6 @@ export const underReviewManuscripts: Publication[] = [
     status: "Under Review",
   },
   {
-    id: "w2-sparsity-free",
-    code: "W2",
-    type: "Workshop Paper",
-    title:
-      "When Is Sparsity Free? Adaptive Firing Conditions for Closed-Form, Seed-Free Time-Series Forecasting",
-    authors: ["Satabarto Sarkar", "Prithwineel Paul"],
-    venue: "4th Workshop on AI for Time Series Analysis (AI4TS) at AAAI-27",
-    venueShort: "AI4TS @ AAAI-27",
-    year: 2027,
-    location: "Montréal, Canada",
-    status: "Under Review",
-  },
-  {
     id: "w3-accept-defer-flag",
     code: "W3",
     type: "Workshop Paper",
@@ -220,34 +258,6 @@ export const underReviewManuscripts: Publication[] = [
     authors: ["Satabarto Sarkar", "Subhranil Biswas", "Prithwineel Paul"],
     venue: "SAFE Workshop at AAAI-27",
     venueShort: "SAFE @ AAAI-27",
-    year: 2027,
-    location: "Montréal, Canada",
-    status: "Under Review",
-  },
-  {
-    id: "w4-nesy-symmetry",
-    code: "W4",
-    type: "Workshop Paper",
-    title:
-      "Where Neuro-Symbolic Learners Get Stuck: Program Symmetry, Saddle Selection, and Fold Minima in Concept Grounding",
-    authors: ["Satabarto Sarkar"],
-    venue:
-      "Workshop on Neuro-Symbolic AI and Foundation Models (NeSy-FM) at AAAI-27",
-    venueShort: "NeSy-FM @ AAAI-27",
-    year: 2027,
-    location: "Montréal, Canada",
-    status: "Under Review",
-  },
-  {
-    id: "w5-rules-instruments",
-    code: "W5",
-    type: "Workshop Paper",
-    title:
-      "Rules as Measuring Instruments: Certified, Label-Free Auditing of Foundation-Model Perception in Neuro-Symbolic Systems",
-    authors: ["Satabarto Sarkar"],
-    venue:
-      "Workshop on Neuro-Symbolic AI and Foundation Models (NeSy-FM) at AAAI-27",
-    venueShort: "NeSy-FM @ AAAI-27",
     year: 2027,
     location: "Montréal, Canada",
     status: "Under Review",
