@@ -260,7 +260,6 @@ export function HomeAwakening() {
                     { code: "J3", id: "j3-fuzzy-lstm-snp" },
                     { code: "J5", id: "j5-program-symmetry" },
                     { code: "W2", id: "w2-sparsity-free" },
-                    { code: "W3", id: "w3-accept-defer-flag" },
                   ].map((ref) => (
                     <Link
                       key={ref.code}

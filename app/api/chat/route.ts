@@ -31,7 +31,7 @@ export async function POST(req: Request) {
       1. SAR-TopoGuard — Training-Free Verification of SAR-to-Optical Generators [J1]
       2. Event-Driven Spiking Neural P Networks for Ultra-Low-Energy Forecasting [W2, AI4TS @ AAAI-27 Accepted]
       3. Learnability Theory and Discovery of Symbolic Rules for GNNs [J2 Neurocomputing Under Review, W1]
-      4. Certified Three-Way Authentication of AI-Generated Images [J4, W3 SAFE @ AAAI-27 Under Review]
+      4. Certified Three-Way Authentication of AI-Generated Images [J4 Under Review]
       5. Program Symmetry and Optimisation Traps in Neuro-Symbolic Learning [J5 Neurocomputing Under Review, W4 NeSy-FM @ AAAI-27 Accepted]
       6. Neuro-Fuzzy Recurrent Systems for Time-Series Forecasting [J3 Expert Systems with Applications Under Review]
 

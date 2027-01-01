@@ -81,7 +81,7 @@ export const researchProjects: ResearchProject[] = [
     title: "Certified Three-Way Authentication of AI-Generated Images",
     period: "Oct 2026 – Nov 2026",
     role: "Lead Researcher",
-    outputRefs: ["J4", "W3"],
+    outputRefs: ["J4"],
     bullets: [
       "Built an accept / defer / flag detector for images from unseen generators, combining randomized smoothing (Clopper–Pearson bounds), rough-set three-way decisions and conformal risk control over generators.",
       "Certified 92.2% of real images at a 2.3% generator-averaged accept error; 0 certificate violations in 10,400 attacked checks; at α = 2% still accepts 80–92% of reals across 3 backbones where Cohen-style smoothing accepts 0%.",

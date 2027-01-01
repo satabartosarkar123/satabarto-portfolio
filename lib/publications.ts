@@ -16,7 +16,7 @@ export const coAuthors: CoAuthorProfile[] = [
     scholarUrl:
       "https://scholar.google.com/citations?hl=en&user=DYqUKZMAAAAJ&view_op=list_works&sortby=pubdate",
     scholarId: "DYqUKZMAAAAJ",
-    papers: ["W1", "J2", "J3", "J5", "W2", "W3"],
+    papers: ["W1", "J2", "J3", "J5", "W2"],
   },
   {
     name: "Dr. D. Sobya",
@@ -247,19 +247,6 @@ export const underReviewManuscripts: Publication[] = [
     venue: "Neurocomputing (Elsevier)",
     venueShort: "Neurocomputing",
     year: 2026,
-    status: "Under Review",
-  },
-  {
-    id: "w3-accept-defer-flag",
-    code: "W3",
-    type: "Workshop Paper",
-    title:
-      "Accept, Defer or Flag: Certified Authentication of AI-Generated Images Against Unseen Generators and Adversarial Attacks",
-    authors: ["Satabarto Sarkar", "Subhranil Biswas", "Prithwineel Paul"],
-    venue: "SAFE Workshop at AAAI-27",
-    venueShort: "SAFE @ AAAI-27",
-    year: 2027,
-    location: "Montréal, Canada",
     status: "Under Review",
   },
 ];
