@@ -5,6 +5,8 @@ import { useState } from "react";
 import { PageTransition } from "@/components/cosmos/PageTransition";
 import { ScrollReveal } from "@/components/cosmos/ScrollReveal";
 
+import { scholarProfile } from "@/lib/publications";
+
 const channels = [
   {
     label: "Email",
@@ -17,6 +19,12 @@ const channels = [
     value: "+91 81589 33609",
     href: "tel:+918158933609",
     isExternal: false,
+  },
+  {
+    label: "Google Scholar",
+    value: "Satabarto Sarkar",
+    href: scholarProfile,
+    isExternal: true,
   },
   {
     label: "ORCID",

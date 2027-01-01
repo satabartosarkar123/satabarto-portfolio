@@ -6,7 +6,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { useSidebar } from "@/components/ui/sidebar";
-import { publications, underReviewManuscripts } from "@/lib/publications";
+import {
+  publications,
+  scholarProfile,
+  underReviewManuscripts,
+} from "@/lib/publications";
 
 const routes = [
   { href: "/", label: "Overview", region: "Overview" },
@@ -77,6 +81,7 @@ export function CosmicNav() {
           <span>Satabarto</span> Sarkar
         </Link>
         <div>
+          <a href={scholarProfile}>Google Scholar</a>
           <a href="https://github.com/satabartosarkar123">GitHub</a>
           <button type="button" onClick={toggleSidebar}>
             AI Twin
@@ -133,7 +138,10 @@ export function CosmicNav() {
             ))}
           </>
         ) : (
-          <nav aria-label="Sections">{links}</nav>
+          <nav aria-label="Sections">
+            {links}
+            <a href={scholarProfile}>Google Scholar</a>
+          </nav>
         )}
       </dialog>
     </header>

@@ -4,7 +4,7 @@ import { Award, ExternalLink, FileText, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { PageTransition } from "@/components/cosmos/PageTransition";
 import { ScrollReveal } from "@/components/cosmos/ScrollReveal";
-import { publications } from "@/lib/publications";
+import { publications, underReviewManuscripts } from "@/lib/publications";
 
 const coursework = [
   "Linear Algebra",
@@ -57,7 +57,10 @@ export function AboutMind() {
                 { value: "9.8/10", label: "B.Tech CGPA" },
                 { value: "Top 1%", label: "Rank 6 / 4 / 1 of 225" },
                 { value: "AIR 2,855", label: "GATE 2026 CS (Top 1.35%)" },
-                { value: "2 + 8", label: "Accepted / Under Review" },
+                {
+                  value: `${publications.length} + ${underReviewManuscripts.length}`,
+                  label: "Accepted / Under Review",
+                },
               ].map((stat) => (
                 <div key={stat.label} className="text-center p-5 paper">
                   <div className="text-2xl font-bold text-rubric mb-1">
@@ -223,15 +226,16 @@ export function AboutMind() {
                   href="/publications"
                   className="text-xs font-sans text-rubric hover:underline"
                 >
-                  All 10 Papers →
+                  All {publications.length + underReviewManuscripts.length}{" "}
+                  Papers →
                 </Link>
               </div>
               <div className="space-y-4">
                 {publications.map((pub) => (
                   <a
                     key={pub.id}
-                    href={pub.url}
-                    target="_blank"
+                    href={pub.url ?? `/publications#${pub.id}`}
+                    target={pub.url ? "_blank" : undefined}
                     rel="noopener noreferrer"
                     className="block p-5 border border-neutral-300 hover:border-rubric/40 bg-[#ffffff]/80 transition-all"
                   >

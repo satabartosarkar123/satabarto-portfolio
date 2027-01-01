@@ -1,3 +1,4 @@
+import { scholarProfile } from "@/lib/publications";
 import type { Metadata } from "next";
 import { Geist, Italiana } from "next/font/google";
 import { SanityLive } from "@/sanity/lib/live";
@@ -70,6 +71,7 @@ export default async function RootLayout({
                 <a href="#top">Back to top ↑</a>
                 <span>© Satabarto Sarkar</span>
                 <a href="mailto:satabartosarkar005@gmail.com">Email</a>
+                <a href={scholarProfile}>Google Scholar</a>
                 <a href="https://orcid.org/0009-0002-6855-3616">ORCID</a>
                 <a href="https://github.com/satabartosarkar123">GitHub</a>
                 <a href="https://www.linkedin.com/in/satabarto-sarkar-5a5467331">
