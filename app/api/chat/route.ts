@@ -1,3 +1,4 @@
+import { publications, scholarProfile } from "@/lib/publications";
 import { google } from "@ai-sdk/google";
 import { streamText } from "ai";
 import { NextResponse } from "next/server";
@@ -23,16 +24,16 @@ export async function POST(req: Request) {
       2. QUANTYRA ANALYTICS (SWE Intern - 4Sight) [Nov 2025 – Jan 2026]: Built backend modules for SEO analytics platform processing 20+ KPIs across GA4 & GSC, OAuth 2.0 lifecycle management, keyword planner, competitor overlap analysis, and 25+ SEO diagnostics.
 
       ACCEPTED PUBLICATIONS:
-      - [J1] SAR-TopoGuard: Training-Free, Speckle-Aware Topological Verification for Structure-Preserving SAR-to-Optical Translation (Satabarto Sarkar, Debojyoti Ghosh, Subhranil Biswas, Kaustav Mandal, D. Sobya) — IEEE Geoscience and Remote Sensing Letters, 2026 (Accepted, in press). DOI: 10.1109/LGRS.2026.3753492.
-      - [W1] Pricing Symbolic Rules by What GNNs Leave Unlearned (Satabarto Sarkar, Prithwineel Paul) — Workshop on Graph Machine Learning (GraphML) at ACML 2026, Melbourne, Australia (Accepted). arXiv:2611.12446.
+      ${publications.map((p) => `- [${p.code}] ${p.title} (${p.authors.join(", ")}) — ${p.venue}, ${p.year} (${p.status}). ${p.urlLabel ?? ""} ${p.url ?? ""}`).join("\n")}
+      Google Scholar: ${scholarProfile}
 
       SELECTED RESEARCH PROJECTS (INCLUDING MANUSCRIPTS UNDER REVIEW):
       1. SAR-TopoGuard — Training-Free Verification of SAR-to-Optical Generators [J1]
-      2. Event-Driven Spiking Neural P Networks for Ultra-Low-Energy Forecasting [W2, AI4TS @ AAAI-27 Under Review]
+      2. Event-Driven Spiking Neural P Networks for Ultra-Low-Energy Forecasting [W2, AI4TS @ AAAI-27 Accepted]
       3. Learnability Theory and Discovery of Symbolic Rules for GNNs [J2 Neurocomputing Under Review, W1]
       4. Certified Three-Way Authentication of AI-Generated Images [J4, W3 SAFE @ AAAI-27 Under Review]
-      5. Program Symmetry and Optimisation Traps in Neuro-Symbolic Learning [J5 Neurocomputing Under Review, W4 NeSy-FM @ AAAI-27 Under Review]
-      6. Neuro-Fuzzy Recurrent Systems for Time-Series Forecasting [J3 Applied Soft Computing Under Review]
+      5. Program Symmetry and Optimisation Traps in Neuro-Symbolic Learning [J5 Neurocomputing Under Review, W4 NeSy-FM @ AAAI-27 Accepted]
+      6. Neuro-Fuzzy Recurrent Systems for Time-Series Forecasting [J3 Expert Systems with Applications Under Review]
 
       SKILLS & CERTIFICATIONS:
       - ML/DL: PyTorch, scikit-learn, timm, Hugging Face Hub, RDKit, OGB

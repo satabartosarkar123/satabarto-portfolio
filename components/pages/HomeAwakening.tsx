@@ -1,8 +1,9 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { researchProjects } from "@/lib/research-projects";
+import { useState, useRef } from "react";
 import { publications, underReviewManuscripts } from "@/lib/publications";
 function GoogleScholarIcon({
   className = "w-3.5 h-3.5",
@@ -71,6 +72,7 @@ const researchPillars = [
 ];
 
 export function HomeAwakening() {
+  const research = useRef<HTMLDialogElement>(null);
   return (
     <>
       <section className="cover">
@@ -83,9 +85,44 @@ export function HomeAwakening() {
               generated image, and how spiking neural P systems can forecast a
               time series with very little energy.
             </p>
-            <Link href="/projects">
+            <button
+              className="explore"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => research.current?.showModal()}
+            >
               Explore the research <ArrowRight size={16} />
-            </Link>
+            </button>
+            <dialog
+              className="research-index"
+              aria-labelledby="research-index-title"
+              ref={research}
+            >
+              <div className="flex items-center justify-between gap-4 mb-3">
+                <h2 id="research-index-title">Research projects</h2>
+                <button
+                  type="button"
+                  aria-label="Close research projects"
+                  className="p-2"
+                  onClick={() => research.current?.close()}
+                >
+                  <X size={22} />
+                </button>
+              </div>
+              {researchProjects.map((project, index) => (
+                <a
+                  key={project.id}
+                  href={"/projects#" + project.id}
+                  onClick={() => research.current?.close()}
+                >
+                  <span aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {project.topic}
+                  <ArrowRight size={16} />
+                </a>
+              ))}
+            </dialog>
           </div>
           <Image
             src="/images/satabarto-hero-latest.jpg"

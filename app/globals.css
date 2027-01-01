@@ -128,7 +128,7 @@ body {
 .mast,
 .colophon,
 .more,
-.story a,
+.story .explore,
 .record a {
   font-size: 13px;
   font-weight: 600;
@@ -137,7 +137,7 @@ body {
 .tools > div,
 .mast > nav,
 .colophon,
-.story a {
+.story .explore {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -259,7 +259,7 @@ body {
   font: clamp(18px, 1.5vw, 22px)/1.5 var(--copy);
   margin: 20px 0 26px;
 }
-.story a {
+.story .explore {
   gap: 8px;
   width: fit-content;
   margin: auto;
@@ -435,4 +435,42 @@ body {
   .edition h2 {
     margin-bottom: 24px;
   }
+}
+
+.story .explore {
+  min-height: 44px;
+}
+.story .explore:hover {
+  color: var(--ink);
+}
+.research-index {
+  margin: auto;
+  width: min(92vw, 580px);
+  max-height: 88dvh;
+  padding: clamp(16px, 4vw, 36px);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+.research-index::backdrop {
+  background: rgb(28 22 22 / 65%);
+}
+.research-index h2 {
+  font: 32px/1.1 var(--display);
+}
+.research-index a {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  font: 20px/1.25 var(--copy);
+}
+.research-index a:hover,
+.research-index span {
+  color: var(--color-rubric);
+}
+.research-index span {
+  font: 13px var(--font-sans);
 }
