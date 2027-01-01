@@ -35,7 +35,7 @@ export function Chat({
 
   const fullName = profile?.firstName
     ? [profile.firstName, profile.lastName].filter(Boolean).join(" ")
-    : "Me";
+    : "Satabarto";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +50,7 @@ export function Chat({
       <div className="flex items-center justify-between p-4 border-b border-border bg-card">
         <h3 className="font-semibold text-foreground">Chat with {fullName}</h3>
         <button
+          aria-label="Close AI Twin"
           onClick={() => toggleSidebar()}
           className="text-muted-foreground hover:text-foreground transition-colors p-1"
         >
@@ -62,8 +63,8 @@ export function Chat({
         {messages.length === 0 ? (
           <div className="flex items-center justify-center p-6 text-center text-muted-foreground bg-muted/50 rounded-lg h-full">
             <p>
-              Hi! Ask me anything about {fullName}&apos;s background,
-              engineering capabilities, or projects like BankLedger and Nutino.
+              Ask me about my papers, research internships, or projects like
+              BankLedger and Nutino.
             </p>
           </div>
         ) : (

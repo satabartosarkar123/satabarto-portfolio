@@ -1,9 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+
+import { useSidebar } from "@/components/ui/sidebar";
+import { publications, underReviewManuscripts } from "@/lib/publications";
 
 const routes = [
   { href: "/", label: "Overview", region: "Overview" },
@@ -18,124 +21,121 @@ const routes = [
 
 export function CosmicNav() {
   const pathname = usePathname();
-  const [openedOnPath, setOpenedOnPath] = useState<string | null>(null);
-  const navRef = useRef<HTMLElement>(null);
-
-  const mobileMenuOpen = openedOnPath === pathname;
-
+  const dialog = useRef<HTMLDialogElement>(null);
+  const { toggleSidebar } = useSidebar();
+  const [searching, setSearching] = useState(false);
+  const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-
-    function handleClickOutside(e: MouseEvent) {
-      if (navRef.current && !navRef.current.contains(e.target as Node)) {
-        setOpenedOnPath(null);
-      }
-    }
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") {
-        setOpenedOnPath(null);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [mobileMenuOpen]);
-
-  const currentRegion =
-    routes.find((r) => r.href === pathname)?.region || "Portfolio";
-
-  return (
-    <nav
-      ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 py-3.5 bg-[#080B12]/85 backdrop-blur-md border-b border-white/[0.06]"
+    dialog.current?.close();
+  }, [pathname]);
+  const open = (search: boolean) => {
+    setQuery("");
+    setSearching(search);
+    dialog.current?.showModal();
+    if (search) requestAnimationFrame(() => input.current?.focus());
+  };
+  const term = query.trim().toLowerCase();
+  const results = [
+    ...routes.map((r) => ({ ...r, keywords: r.region })),
+    ...[...publications, ...underReviewManuscripts].map((p) => ({
+      href: "/publications#" + p.id,
+      label: p.title,
+      keywords: [p.code, p.venue, p.venueShort, ...p.authors].join(" "),
+    })),
+  ].filter((r) => (r.label + " " + r.keywords).toLowerCase().includes(term));
+  const links = routes.map((r) => (
+    <Link
+      key={r.href}
+      href={r.href}
+      aria-current={pathname === r.href ? "page" : undefined}
+      onClick={() => dialog.current?.close()}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <Link
-          href="/"
-          onClick={() => setOpenedOnPath(null)}
-          className="group flex items-center gap-2.5"
-        >
-          <span className="w-2 h-2 rounded-sm bg-[#60A5FA] group-hover:bg-[#93C5FD] transition-colors" />
-          <span className="text-sm font-mono font-semibold text-[#F1F5F9] tracking-wider group-hover:text-[#60A5FA] transition-colors">
-            SATABARTO SARKAR
-          </span>
-        </Link>
-
-        {/* Desktop Nav — unchanged */}
-        <div className="hidden lg:flex items-center gap-1">
-          {routes.map((route) => {
-            const isActive = pathname === route.href;
-            return (
-              <Link
-                key={route.href}
-                href={route.href}
-                className={`px-3 py-1.5 text-xs font-mono tracking-wide transition-colors rounded-md ${
-                  isActive
-                    ? "text-[#F8FAFC] bg-[#60A5FA]/15 border border-[#60A5FA]/30"
-                    : "text-[#94A3B8] hover:text-[#F1F5F9] hover:bg-white/[0.04]"
-                }`}
-              >
-                {route.label}
-              </Link>
-            );
-          })}
-        </div>
-
-        {/* Mobile / Tablet Top-Right Hamburger Trigger */}
-        <div className="flex lg:hidden items-center gap-3">
-          <span className="text-[10px] sm:text-[11px] font-mono text-[#60A5FA] tracking-widest uppercase">
-            {currentRegion}
-          </span>
+      {r.label}
+    </Link>
+  ));
+  return (
+    <header id="top" className="mast">
+      <div className="tools">
+        <div>
           <button
             type="button"
-            onClick={() =>
-              setOpenedOnPath((prev) => (prev === pathname ? null : pathname))
-            }
-            aria-label="Toggle navigation menu"
-            aria-expanded={mobileMenuOpen}
-            className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-[#101624]/90 text-[#F1F5F9] hover:border-[#60A5FA]/40 hover:text-[#60A5FA] transition-colors cursor-pointer"
+            aria-label="Open menu"
+            onClick={() => open(false)}
           >
-            {mobileMenuOpen ? (
-              <X className="w-4 h-4 text-[#60A5FA]" />
-            ) : (
-              <Menu className="w-4 h-4" />
-            )}
+            <Menu size={22} />
+          </button>
+          <button
+            type="button"
+            aria-label="Search portfolio"
+            onClick={() => open(true)}
+          >
+            <Search size={19} />
+          </button>
+        </div>
+        <Link className="signature" href="/">
+          <span>Satabarto</span> Sarkar
+        </Link>
+        <div>
+          <a href="https://github.com/satabartosarkar123">GitHub</a>
+          <button type="button" onClick={toggleSidebar}>
+            AI Twin
           </button>
         </div>
       </div>
-
-      {/* Mobile Dropdown Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-[#080B12]/95 backdrop-blur-xl border-b border-white/10 shadow-[0_24px_48px_rgba(0,0,0,0.75)]">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 grid grid-cols-1 gap-1">
-            {routes.map((route) => {
-              const isActive = pathname === route.href;
-              return (
-                <Link
-                  key={route.href}
-                  href={route.href}
-                  onClick={() => setOpenedOnPath(null)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-mono tracking-wide transition-colors ${
-                    isActive
-                      ? "text-[#F8FAFC] bg-[#60A5FA]/15 border border-[#60A5FA]/30"
-                      : "text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/[0.04] border border-transparent"
-                  }`}
-                >
-                  <span>{route.label}</span>
-                  {isActive && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
-    </nav>
+      <nav aria-label="Main">{links}</nav>
+      <dialog
+        ref={dialog}
+        aria-label={searching ? "Search portfolio" : "Sections"}
+      >
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+        {searching ? (
+          <>
+            <input
+              ref={input}
+              type="search"
+              aria-label="Search sections and papers"
+              placeholder="Search sections and papers"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {results.length === 0 && (
+              <p>No matches. Try a title or an author.</p>
+            )}
+            {results.map((r) => (
+              <Link
+                href={r.href}
+                key={r.href}
+                onClick={(event) => {
+                  dialog.current?.close();
+                  // A filter can remove the requested paper from the current archive.
+                  const id = r.href.split("#")[1];
+                  if (
+                    pathname === "/publications" &&
+                    id &&
+                    !document.getElementById(id)
+                  ) {
+                    event.preventDefault();
+                    window.location.assign(
+                      "/publications?paper=" + id + "#" + id,
+                    );
+                  }
+                }}
+              >
+                {r.label}
+              </Link>
+            ))}
+          </>
+        ) : (
+          <nav aria-label="Sections">{links}</nav>
+        )}
+      </dialog>
+    </header>
   );
 }

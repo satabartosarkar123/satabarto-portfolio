@@ -107,33 +107,33 @@ export function ContactSignal() {
 
   return (
     <PageTransition>
-      <section className="min-h-screen px-4 sm:px-6 py-10 md:py-24 flex items-center">
+      <section className="min-h-screen px-4 sm:px-6 py-10 md:py-14 flex items-center">
         <div className="max-w-4xl mx-auto w-full">
           <ScrollReveal>
-            <p className="text-[11px] font-mono text-[#60A5FA] tracking-[0.25em] uppercase mb-3">
+            <p className="text-xs font-sans text-rubric tracking-[0.25em] uppercase mb-3">
               Get In Touch
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#F8FAFC] mb-2">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#111111] mb-2">
               Contact
             </h1>
-            <p className="text-sm text-[#94A3B8] max-w-lg mb-3">
+            <p className="text-sm text-[#525252] max-w-lg mb-3">
               Open to research collaborations, PhD/internship opportunities, and
               ML systems roles.
             </p>
-            <div className="h-[1px] w-24 bg-gradient-to-r from-[#60A5FA]/70 to-transparent mb-8 md:mb-12" />
+            <div className="h-[1px] w-full bg-black mb-8 md:mb-12" />
           </ScrollReveal>
 
           {/* Direct Inquiry Form */}
           <ScrollReveal delay={0.05}>
-            <div className="rounded-2xl p-5 sm:p-6 md:p-8 bg-[#101624]/90 border border-white/10 backdrop-blur-sm mb-10">
+            <div className="p-5 sm:p-6 md:p-8 paper mb-10">
               <div className="mb-6">
-                <p className="text-[11px] font-mono text-[#60A5FA] uppercase tracking-[0.2em] mb-1">
+                <p className="text-xs font-sans text-rubric uppercase tracking-[0.2em] mb-1">
                   Direct Inquiry
                 </p>
-                <h2 className="text-xl font-semibold text-[#F8FAFC]">
+                <h2 className="text-xl font-semibold text-[#111111]">
                   Send a Message
                 </h2>
-                <p className="text-xs text-[#94A3B8] mt-1">
+                <p className="text-xs text-[#525252] mt-1">
                   For recruiters, research labs, and organizations — messages go
                   straight to my inbox.
                 </p>
@@ -144,7 +144,7 @@ export function ContactSignal() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs font-mono text-[#94A3B8] uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-sans text-[#525252] uppercase tracking-wider mb-1.5"
                     >
                       Your Name *
                     </label>
@@ -155,13 +155,13 @@ export function ContactSignal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Dr. Jane Doe / Hiring Team"
-                      className="w-full rounded-lg bg-[#080B12]/90 border border-white/10 focus:border-[#60A5FA]/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B]"
+                      className="w-full bg-white border border-neutral-300 focus:border-rubric/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#666666]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-xs font-mono text-[#94A3B8] uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-sans text-[#525252] uppercase tracking-wider mb-1.5"
                     >
                       Your Email *
                     </label>
@@ -172,7 +172,7 @@ export function ContactSignal() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full rounded-lg bg-[#080B12]/90 border border-white/10 focus:border-[#60A5FA]/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B]"
+                      className="w-full bg-white border border-neutral-300 focus:border-rubric/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#666666]"
                     />
                   </div>
                 </div>
@@ -181,7 +181,7 @@ export function ContactSignal() {
                   <div>
                     <label
                       htmlFor="contact-org"
-                      className="block text-xs font-mono text-[#94A3B8] uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-sans text-[#525252] uppercase tracking-wider mb-1.5"
                     >
                       Organization / Lab (Optional)
                     </label>
@@ -191,13 +191,13 @@ export function ContactSignal() {
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
                       placeholder="Company, University, or Research Group"
-                      className="w-full rounded-lg bg-[#080B12]/90 border border-white/10 focus:border-[#60A5FA]/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B]"
+                      className="w-full bg-white border border-neutral-300 focus:border-rubric/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#666666]"
                     />
                   </div>
                   <div>
                     <label
                       htmlFor="contact-subject"
-                      className="block text-xs font-mono text-[#94A3B8] uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-sans text-[#525252] uppercase tracking-wider mb-1.5"
                     >
                       Subject *
                     </label>
@@ -208,7 +208,7 @@ export function ContactSignal() {
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="Research Collaboration / Internship / Role"
-                      className="w-full rounded-lg bg-[#080B12]/90 border border-white/10 focus:border-[#60A5FA]/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B]"
+                      className="w-full bg-white border border-neutral-300 focus:border-rubric/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#666666]"
                     />
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export function ContactSignal() {
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block text-xs font-mono text-[#94A3B8] uppercase tracking-wider mb-1.5"
+                    className="block text-xs font-sans text-[#525252] uppercase tracking-wider mb-1.5"
                   >
                     Message *
                   </label>
@@ -227,31 +227,31 @@ export function ContactSignal() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Write your message, project details, or opportunity here..."
-                    className="w-full rounded-lg bg-[#080B12]/90 border border-white/10 focus:border-[#60A5FA]/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#F1F5F9] placeholder:text-[#64748B] resize-y"
+                    className="w-full bg-white border border-neutral-300 focus:border-rubric/60 focus:outline-none px-3.5 py-2.5 text-sm text-[#111111] placeholder:text-[#666666] resize-y"
                   />
                 </div>
 
                 {status === "sent" && (
-                  <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-sm text-emerald-300">
+                  <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-sm text-emerald-900">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
                     <span>{feedback}</span>
                   </div>
                 )}
 
                 {status === "error" && (
-                  <div className="rounded-lg bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-300">
+                  <div className="bg-rose-500/10 border border-rose-500/30 px-4 py-3 text-sm text-rose-900">
                     {feedback}
                   </div>
                 )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-                  <span className="text-[11px] font-mono text-[#64748B]">
+                  <span className="text-xs font-sans text-[#666666]">
                     Delivered to satabartosarkar005@gmail.com
                   </span>
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#60A5FA] hover:bg-[#93C5FD] disabled:opacity-60 text-[#080B12] font-semibold text-sm px-5 py-2.5 w-full sm:w-auto transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 bg-black hover:bg-neutral-700 disabled:opacity-60 text-white font-semibold text-sm px-5 py-2.5 w-full sm:w-auto transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4" />
                     {status === "sending" ? "Sending..." : "Send Message"}
@@ -268,21 +268,21 @@ export function ContactSignal() {
                   href={channel.href}
                   target={channel.isExternal ? "_blank" : undefined}
                   rel={channel.isExternal ? "noopener noreferrer" : undefined}
-                  className="block rounded-xl p-6 bg-[#101624]/85 border border-white/10 hover:border-[#60A5FA]/45 backdrop-blur-sm group transition-all"
+                  className="block p-6 paper hover:border-rubric/45 group transition-all"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-mono text-[#60A5FA] uppercase tracking-wider">
+                    <span className="text-xs font-sans text-rubric uppercase tracking-wider">
                       {channel.label}
                     </span>
                     {channel.label === "Email" ? (
-                      <Mail className="w-4 h-4 text-[#94A3B8] group-hover:text-[#60A5FA]" />
+                      <Mail className="w-4 h-4 text-[#525252] group-hover:text-rubric" />
                     ) : channel.label === "Phone" ? (
-                      <Phone className="w-4 h-4 text-[#94A3B8] group-hover:text-[#60A5FA]" />
+                      <Phone className="w-4 h-4 text-[#525252] group-hover:text-rubric" />
                     ) : (
-                      <ExternalLink className="w-4 h-4 text-[#94A3B8] group-hover:text-[#60A5FA]" />
+                      <ExternalLink className="w-4 h-4 text-[#525252] group-hover:text-rubric" />
                     )}
                   </div>
-                  <p className="text-sm text-[#E2E8F0] font-mono break-all group-hover:text-white">
+                  <p className="text-sm text-[#222222] font-sans break-all group-hover:text-black">
                     {channel.value}
                   </p>
                 </a>
@@ -291,8 +291,8 @@ export function ContactSignal() {
           </div>
 
           <ScrollReveal delay={0.3}>
-            <div className="text-center pt-6 border-t border-white/10">
-              <p className="text-xs font-mono text-[#94A3B8]">
+            <div className="text-center pt-6 border-t border-neutral-300">
+              <p className="text-xs font-sans text-[#525252]">
                 Kolkata, India · Institute of Engineering and Management (IEM)
               </p>
             </div>
