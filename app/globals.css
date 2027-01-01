@@ -44,12 +44,15 @@
 }
 
 @theme {
-  --color-rubric: #a51a15;
+  --color-rubric: #803638;
 }
 body {
   --display: var(--font-display), "Times New Roman", serif;
 }
 :root {
+  --paper: #f8f5ee;
+  --ink: #282421;
+  --rule: #d7cfc2;
   --radius: 0;
   --foreground: #111;
   --background: white;
@@ -110,11 +113,17 @@ body {
 .skip:focus {
   top: 1rem;
 }
-.mast,
-.colophon,
 .cover {
-  background: black;
-  color: white;
+  background: var(--paper);
+  color: var(--ink);
+}
+.cover {
+  border-bottom: 1px solid var(--rule);
+}
+.mast,
+.colophon {
+  background: #252222;
+  color: var(--paper);
 }
 .mast,
 .colophon,
@@ -151,8 +160,14 @@ body {
 .tools button {
   min-height: 44px;
 }
-.tools button:hover {
-  color: #ddd;
+.mast {
+  --rule: #514949;
+}
+.tools button:hover,
+.tools a:hover,
+.mast > nav a:hover,
+.mast > nav [aria-current] {
+  color: #eac2ae;
 }
 .signature {
   font: 400 36px/0.94 var(--display);
@@ -169,7 +184,7 @@ body {
   text-decoration: none;
 }
 .mast > nav {
-  border-block: 1px solid #333;
+  border-block: 1px solid var(--rule);
   gap: clamp(16px, 2.4vw, 42px);
 }
 .mast > nav a {
@@ -178,6 +193,9 @@ body {
 .mast [aria-current] {
   text-decoration: underline;
   text-underline-offset: 5px;
+}
+.mast dialog [aria-current] {
+  color: var(--color-rubric);
 }
 .mast dialog {
   margin: auto;
@@ -209,17 +227,17 @@ body {
   border-color: #111;
 }
 .spread {
-  max-width: 1440px;
+  max-width: 1280px;
   margin: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   justify-items: center;
-  padding: clamp(44px, 5vw, 86px) 0;
+  padding: clamp(36px, 5svh, 68px) 0;
 }
 .story {
   text-align: center;
-  width: min(80%, 540px);
+  width: min(83%, 510px);
   text-wrap: pretty;
 }
 .story h1,
@@ -229,21 +247,29 @@ body {
   text-transform: uppercase;
   text-wrap: balance;
 }
+.story h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  margin: 24px auto 0;
+  border-bottom: 1px solid var(--color-rubric);
+}
 .story p {
-  font: clamp(19px, 1.62vw, 25px)/1.4 var(--copy);
+  color: #484038;
+  font: clamp(18px, 1.5vw, 22px)/1.5 var(--copy);
   margin: 20px 0 26px;
 }
 .story a {
   gap: 8px;
   width: fit-content;
   margin: auto;
-  border-bottom: 1px solid #999;
+  color: var(--color-rubric);
+  border-bottom: 1px solid currentColor;
   padding-bottom: 5px;
 }
 .spread > img {
-  width: min(66%, 470px);
+  width: min(68%, 440px, max(300px, 51svh));
   height: auto;
-  border-radius: 6px;
 }
 .edition {
   width: min(92%, 1240px);
@@ -348,7 +374,7 @@ body {
     display: none;
   }
   .tools {
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--rule);
   }
   .columns.mentors {
     grid-auto-flow: row;
