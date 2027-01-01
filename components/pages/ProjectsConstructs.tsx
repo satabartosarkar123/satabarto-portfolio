@@ -135,21 +135,21 @@ const researchProjects: ResearchProject[] = [
 export function ProjectsConstructs() {
   return (
     <PageTransition>
-      <section className="min-h-screen px-4 sm:px-6 py-10 md:py-24">
+      <section className="min-h-screen px-4 sm:px-6 py-10 md:py-14">
         <div className="max-w-5xl mx-auto">
           <ScrollReveal>
-            <p className="text-[11px] font-mono text-[#60A5FA] tracking-[0.25em] uppercase mb-3">
+            <p className="text-xs font-sans text-rubric tracking-[0.25em] uppercase mb-3">
               Selected Research Projects
             </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#F1F5F9] mb-3">
+            <h1 className="text-4xl md:text-5xl font-bold text-[#111111] mb-3">
               Research &amp; Projects
             </h1>
-            <p className="text-sm text-[#94A3B8] max-w-2xl mb-3">
+            <p className="text-sm text-[#525252] max-w-2xl mb-3">
               Theoretical foundations, certified machine learning,
               neuro-symbolic reasoning, and neuromorphic time-series
               forecasting.
             </p>
-            <div className="h-[1px] w-24 bg-gradient-to-r from-[#60A5FA]/70 to-transparent mb-10 md:mb-14" />
+            <div className="h-[1px] w-full bg-black mb-10 md:mb-14" />
           </ScrollReveal>
 
           <div className="space-y-6 md:space-y-8">
@@ -158,18 +158,18 @@ export function ProjectsConstructs() {
                 key={project.title}
                 delay={Math.min(idx * 0.08, 0.3)}
               >
-                <article className="rounded-xl bg-[#101624]/85 border border-white/10 hover:border-[#60A5FA]/35 backdrop-blur-sm p-5 sm:p-6 md:p-8 transition-all duration-300">
+                <article className="paper hover:border-rubric/35 p-5 sm:p-6 md:p-8 transition-all duration-300">
                   <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-3">
-                    <h2 className="text-xl md:text-2xl font-semibold text-[#F1F5F9] leading-snug">
+                    <h2 className="text-xl md:text-2xl font-semibold text-[#111111] leading-snug">
                       {project.title}
                     </h2>
-                    <span className="text-[11px] font-mono text-[#94A3B8] px-3 py-1 rounded-md bg-white/[0.04] border border-white/10 w-fit shrink-0">
+                    <span className="text-xs font-sans text-[#525252] px-3 py-1 bg-white/[0.04] border border-neutral-300 w-fit shrink-0">
                       {project.period}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A3B8] mb-4">
-                    <span className="text-[#CBD5E1] font-medium">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#525252] mb-4">
+                    <span className="text-[#282828] font-medium">
                       {project.role}
                     </span>
                     {project.advisors && project.advisors.length > 0 && (
@@ -183,7 +183,7 @@ export function ProjectsConstructs() {
                                 href={adv.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 text-[#60A5FA] hover:underline"
+                                className="inline-flex items-center gap-1 text-rubric hover:underline"
                               >
                                 {adv.name}
                                 <ExternalLink className="w-3 h-3" />
@@ -202,7 +202,7 @@ export function ProjectsConstructs() {
                         <Link
                           key={refCode}
                           href="/publications"
-                          className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#60A5FA]/15 text-[#93C5FD] border border-[#60A5FA]/25 hover:bg-[#60A5FA]/25 transition-colors"
+                          className="text-xs font-sans px-2 py-0.5 rounded bg-rubric/15 text-rubric border border-rubric/25 hover:bg-rubric/25 transition-colors"
                         >
                           [{refCode}]
                         </Link>
@@ -211,8 +211,8 @@ export function ProjectsConstructs() {
                   </div>
 
                   {project.collaborators && (
-                    <p className="text-xs text-[#94A3B8] mb-4 leading-relaxed">
-                      <span className="text-[#CBD5E1] font-medium">
+                    <p className="text-xs text-[#525252] mb-4 leading-relaxed">
+                      <span className="text-[#282828] font-medium">
                         Collaborators &amp; Guides:
                       </span>{" "}
                       {project.collaborators.map((collab, i) => (
@@ -221,7 +221,7 @@ export function ProjectsConstructs() {
                             href={collab.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#60A5FA] hover:underline"
+                            className="text-rubric hover:underline"
                           >
                             {collab.name}
                           </a>
@@ -233,15 +233,13 @@ export function ProjectsConstructs() {
                     </p>
                   )}
 
-                  <ul className="space-y-2.5 pt-3 border-t border-white/8">
+                  <ul className="space-y-2.5 pt-3 border-t border-neutral-300">
                     {project.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm text-[#CBD5E1] leading-relaxed"
+                        className="flex items-start gap-3 text-sm text-[#282828] leading-relaxed"
                       >
-                        <span className="text-[#60A5FA] mt-1.5 text-[7px]">
-                          ■
-                        </span>
+                        <span className="text-rubric mt-1.5 text-[7px]">■</span>
                         <span>{bullet}</span>
                       </li>
                     ))}
